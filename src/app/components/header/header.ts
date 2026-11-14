@@ -22,5 +22,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   `,
 })
 export class Header {
-  links: { path: string; label: string }[] = [];
+  links = [
+    { path: 'color', label: 'Color' },
+  ];
 }

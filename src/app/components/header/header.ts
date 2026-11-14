@@ -1,0 +1,26 @@
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+
+@Component({
+  imports: [RouterLink, RouterLinkActive],
+  selector: 'app-header',
+  template: `
+    <nav class="navbar navbar-expand flex-wrap bg-body-tertiary px-3">
+      <a class="navbar-brand" routerLink="">CvTech</a>
+      <div class="navbar-nav flex-wrap">
+        @for (link of links; track link.path) {
+          <a
+            class="nav-link"
+            [routerLink]="link.path"
+            routerLinkActive="active text-primary"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >{{ link.label }}</a
+          >
+        }
+      </div>
+    </nav>
+  `,
+})
+export class Header {
+  links: { path: string; label: string }[] = [];
+}

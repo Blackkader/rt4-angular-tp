@@ -25,5 +25,6 @@ export class Header {
   links = [
     { path: '', label: 'Cv' },
     { path: 'color', label: 'Color' },
+    { path: 'ttc', label: 'TTC' },
   ];
 }

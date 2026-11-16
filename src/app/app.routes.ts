@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 import { CvTech } from './components/cv-tech/cv-tech';
+import { MiniWord } from './components/mini-word/mini-word';
 import { Color } from './components/color/color';
 import { Ttc } from './components/ttc/ttc';
 
 export const routes: Routes = [
   { path: '', component: CvTech },
+  { path: 'mini-word', component: MiniWord },
   { path: 'color', component: Color },
   { path: 'ttc', component: Ttc },
 ];

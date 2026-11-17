@@ -3,10 +3,12 @@ import { CvTech } from './components/cv-tech/cv-tech';
 import { MiniWord } from './components/mini-word/mini-word';
 import { Color } from './components/color/color';
 import { Ttc } from './components/ttc/ttc';
+import { RainbowDemo } from './components/rainbow/rainbow';
 
 export const routes: Routes = [
   { path: '', component: CvTech },
   { path: 'mini-word', component: MiniWord },
   { path: 'color', component: Color },
   { path: 'ttc', component: Ttc },
+  { path: 'rainbow', component: RainbowDemo },
 ];

@@ -27,5 +27,6 @@ export class Header {
     { path: 'mini-word', label: 'Mini Word' },
     { path: 'color', label: 'Color' },
     { path: 'ttc', label: 'TTC' },
+    { path: 'rainbow', label: 'Rainbow' },
   ];
 }

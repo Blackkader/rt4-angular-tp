@@ -4,9 +4,10 @@ import { Cv } from '../../model/cv';
 import { CvService } from '../../service/cv.service';
 import { CvList } from '../cv-list/cv-list';
 import { CvDetail } from '../cv-detail/cv-detail';
+import { EmbaucheList } from '../embauche-list/embauche-list';
 
 @Component({
-  imports: [CvList, CvDetail],
+  imports: [CvList, CvDetail, EmbaucheList],
   selector: 'app-cv-tech',
   template: `
     <div class="row g-3 mb-4">
@@ -27,6 +28,7 @@ import { CvDetail } from '../cv-detail/cv-detail';
         }
       </div>
     </div>
+    <app-embauche-list />
   `,
 })
 export class CvTech {

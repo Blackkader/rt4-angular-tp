@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { Cv } from '../../model/cv';
+import { EmbaucheService } from '../../service/embauche.service';
 
 @Component({
   imports: [NgOptimizedImage],
@@ -23,10 +24,19 @@ import { Cv } from '../../model/cv';
           <dt class="col-6">CIN</dt>
           <dd class="col-6">{{ cv().cin }}</dd>
         </dl>
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="embaucheService.estEmbauche(cv())"
+          (click)="embaucheService.embaucher(cv())"
+        >
+          Embaucher
+        </button>
       </div>
     </div>
   `,
 })
 export class CvDetail {
+  embaucheService = inject(EmbaucheService);
   cv = input.required<Cv>();
 }

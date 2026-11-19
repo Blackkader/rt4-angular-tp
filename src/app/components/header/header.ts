@@ -25,6 +25,7 @@ export class Header {
   links = [
     { path: '', label: 'Cv' },
     { path: 'todo', label: 'Todo' },
+    { path: 'week-todo', label: 'Week Todo' },
     { path: 'mini-word', label: 'Mini Word' },
     { path: 'color', label: 'Color' },
     { path: 'ttc', label: 'TTC' },

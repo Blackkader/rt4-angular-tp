@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../service/auth.service';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -18,10 +19,20 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           >
         }
       </div>
+      <div class="navbar-nav ms-auto">
+        @if (auth.isAuthenticated()) {
+          <button type="button" class="nav-link" (click)="logout()">Logout</button>
+        } @else {
+          <a class="nav-link" routerLink="login" routerLinkActive="active text-primary">Login</a>
+        }
+      </div>
     </nav>
   `,
 })
 export class Header {
+  auth = inject(AuthService);
+  private readonly router = inject(Router);
+
   links = [
     { path: '', label: 'Cv' },
     { path: 'todo', label: 'Todo' },
@@ -31,4 +42,9 @@ export class Header {
     { path: 'ttc', label: 'TTC' },
     { path: 'rainbow', label: 'Rainbow' },
   ];
+
+  logout() {
+    this.auth.logout();
+    this.router.navigate(['']);
+  }
 }

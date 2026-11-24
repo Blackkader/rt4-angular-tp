@@ -2,6 +2,9 @@ import { Component, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { email, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals';
 import { AuthService, Credentials } from '../../service/auth.service';
+import { notBlacklisted } from '../../validators/blacklist';
+
+const BLACKLISTED_EMAILS = ['test@test.com', 'admin@admin.com', 'spam@spam.com'];
 
 @Component({
   imports: [FormRoot, FormField],
@@ -56,6 +59,7 @@ export class Login {
   protected readonly loginForm = form(this.credentials, (f) => {
     required(f.email, { message: "L'email est obligatoire" });
     email(f.email, { message: "L'email n'est pas valide" });
+    notBlacklisted(f.email, BLACKLISTED_EMAILS, 'Cet email est blacklisté');
     required(f.password, { message: 'Le mot de passe est obligatoire' });
     minLength(f.password, 4, { message: 'Le mot de passe doit avoir au moins 4 caractères' });
   });

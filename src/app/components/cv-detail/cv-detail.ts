@@ -1,10 +1,11 @@
 import { Component, inject, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Cv } from '../../model/cv';
 import { EmbaucheService } from '../../service/embauche.service';
 
 @Component({
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, RouterLink],
   selector: 'app-cv-detail',
   template: `
     <div class="card text-center">
@@ -32,6 +33,7 @@ import { EmbaucheService } from '../../service/embauche.service';
         >
           Embaucher
         </button>
+        <a class="btn btn-outline-secondary ms-2" [routerLink]="['/cv', cv().id]">Détails</a>
       </div>
     </div>
   `,

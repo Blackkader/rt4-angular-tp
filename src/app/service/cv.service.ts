@@ -91,4 +91,8 @@ export class CvService {
       }),
     );
   }
+
+  deleteCv(id: number): Observable<unknown> {
+    return this.http.delete(`${this.url}/${id}`);
+  }
 }

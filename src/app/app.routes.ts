@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { CvTech } from './components/cv-tech/cv-tech';
+import { CvDetailsPage } from './components/cv-details-page/cv-details-page';
 import { Login } from './components/login/login';
 import { TodoBoard } from './components/todo-board/todo-board';
 import { WeekTodo } from './components/week-todo/week-todo';
@@ -10,6 +11,7 @@ import { RainbowDemo } from './components/rainbow/rainbow';
 
 export const routes: Routes = [
   { path: '', component: CvTech },
+  { path: 'cv/:id', component: CvDetailsPage },
   { path: 'login', component: Login },
   { path: 'todo', component: TodoBoard },
   { path: 'week-todo', component: WeekTodo },

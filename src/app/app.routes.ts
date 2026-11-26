@@ -8,11 +8,12 @@ import { MiniWord } from './components/mini-word/mini-word';
 import { Color } from './components/color/color';
 import { Ttc } from './components/ttc/ttc';
 import { RainbowDemo } from './components/rainbow/rainbow';
+import { authGuard, guestGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: CvTech },
-  { path: 'cv/:id', component: CvDetailsPage },
-  { path: 'login', component: Login },
+  { path: 'cv/:id', component: CvDetailsPage, canActivate: [authGuard] },
+  { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'todo', component: TodoBoard },
   { path: 'week-todo', component: WeekTodo },
   { path: 'mini-word', component: MiniWord },

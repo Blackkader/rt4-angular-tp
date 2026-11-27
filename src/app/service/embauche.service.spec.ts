@@ -37,4 +37,10 @@ describe('EmbaucheService', () => {
     ]);
   });
 
+  it('retire un cv des embauchés', () => {
+    service.embaucher(cv(1));
+    service.embaucher(cv(2));
+    service.retirer(1);
+    expect(service.embauches().map((c) => c.id)).toEqual([2]);
+  });
 });

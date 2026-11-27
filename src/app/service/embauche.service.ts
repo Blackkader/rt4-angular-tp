@@ -24,4 +24,8 @@ export class EmbaucheService {
     }
     return true;
   }
+
+  retirer(id: number) {
+    this._embauches.update((liste) => liste.filter((cv) => cv.id !== id));
+  }
 }

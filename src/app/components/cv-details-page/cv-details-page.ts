@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Cv } from '../../model/cv';
 import { AuthService } from '../../service/auth.service';
 import { CvService } from '../../service/cv.service';
+import { EmbaucheService } from '../../service/embauche.service';
 import { ToastService } from '../../service/toast.service';
 
 @Component({
@@ -53,6 +54,7 @@ import { ToastService } from '../../service/toast.service';
 })
 export class CvDetailsPage {
   private readonly cvService = inject(CvService);
+  private readonly embaucheService = inject(EmbaucheService);
   private readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
@@ -69,6 +71,7 @@ export class CvDetailsPage {
     this.deleting.set(true);
     this.cvService.deleteCv(cv.id).subscribe({
       next: () => {
+        this.embaucheService.retirer(cv.id);
         this.toast.success(`Le cv de ${cv.firstname} ${cv.name} a été supprimé.`);
         this.router.navigate(['']);
       },

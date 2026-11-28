@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "rt42627": {
+    "rt4-angular-tp": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "rt42627:build:production"
+              "buildTarget": "rt4-angular-tp:build:production"
             },
             "development": {
-              "buildTarget": "rt42627:build:development"
+              "buildTarget": "rt4-angular-tp:build:development"
             }
           },
           "defaultConfiguration": "development"

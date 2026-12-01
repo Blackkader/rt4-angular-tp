@@ -4,7 +4,7 @@ import { email, form, FormField, FormRoot, minLength, required } from '@angular/
 import { AuthService, Credentials } from '../../service/auth.service';
 import { notBlacklisted } from '../../validators/blacklist';
 
-const BLACKLISTED_EMAILS = ['test@test.com', 'admin@admin.com', 'spam@spam.com'];
+const BLACKLISTED_EMAILS = ['salah@gmail.com', 'adem.kefi@yahoo.com', 'iyed-hizi@outlook.com'];
 
 @Component({
   imports: [FormRoot, FormField],
